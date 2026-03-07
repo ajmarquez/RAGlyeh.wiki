@@ -1,1 +1,20 @@
-Welcome to the RAGlyeh wiki!
+# RAGlyeh Wiki
+
+This wiki is your step-by-step execution guide for building RAGlyeh as a grounded AI systems lab.
+
+## Start here
+
+1. Open [Milestone Execution Guide](Milestone-Execution-Guide).
+2. Find your current milestone (A-F).
+3. Execute the first unchecked "Next action".
+4. Read only the linked docs for that action.
+5. Do not move to the next milestone until the "Done when" gate is met.
+
+## Pages
+
+- [Milestone Execution Guide](Milestone-Execution-Guide)
+- [Reading List by Milestone](Reading-List-by-Milestone)
+
+## Working rule
+
+Depth over tool sprawl. Finish one milestone cleanly before adding new tooling.
