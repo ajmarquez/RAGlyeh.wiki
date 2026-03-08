@@ -1,121 +1,56 @@
-# Milestone B FastAPI Tutorial (First Time)
+# Milestone B Tutorial (First Usable API)
 
-This is a hands-on tutorial for Milestone B.
-Goal: have a usable in-memory Story API before adding any database.
+Goal: build a clean in-memory story API before introducing database complexity.
 
-## What you will finish
+## What you are learning
 
-- `POST /stories`
-- `GET /stories`
-- `GET /stories/{id}`
-- clear 404 + validation behavior
+- API contract design (input vs output models)
+- endpoint behavior and status-code correctness
+- practical validation and error handling
 
-## Step 1: Create data models
+## Core principles
 
-Create a small models module (for example `app/models/story.py`).
+- Separate write models from read models.
+- Return predictable errors (`400`, `404`, `422`).
+- Keep persistence in-memory until contract is stable.
 
-Use two models:
+## Step-by-step
 
-- `StoryCreate` (input from client)
-  - `title: str`
-  - `author: str | None = None`
-  - `source_url: str | None = None`
-  - `text: str`
-- `Story` (output from API)
-  - `id: str`
-  - `title: str`
-  - `author: str | None`
-  - `source_url: str | None`
-  - `text: str`
-  - `created_at: datetime`
+1. Create models (`StoryCreate`, `Story`).
+2. Add in-memory store (`dict[str, Story]`).
+3. Implement `POST /stories`:
+   - validate text
+   - generate ID
+   - set `created_at`
+   - return `201`
+4. Implement `GET /stories`.
+5. Implement `GET /stories/{id}` with `404` if missing.
+6. Validate behavior in Swagger (`/docs`).
 
-Why two models: input and output evolve differently; this keeps contracts clean.
+## Why this matters
 
-## Step 2: Add in-memory storage
+Most backend issues later come from unclear contracts, not from missing infrastructure. This milestone locks API behavior first.
 
-Keep a simple dictionary while learning:
+## Common mistakes
 
-- key: `story_id`
-- value: `Story`
+- Using one model for both request and response
+- Returning `200` for everything
+- Mixing DB concerns into basic API milestone
 
-Example shape:
+## Expected response rules
 
-```python
-stories: dict[str, Story] = {}
-```
+- malformed body -> `422`
+- business validation fail (e.g. empty text) -> `400`
+- missing story ID -> `404`
+- successful create -> `201`
 
-Do not add Postgres yet.
+## Self-check before Milestone C
 
-## Step 3: Implement `POST /stories`
+- Can you ingest and retrieve a story end-to-end?
+- Are errors clear and intentional?
+- Can you explain why each status code is used?
 
-Behavior:
-
-1. Accept `StoryCreate` body.
-2. Validate text is not empty/whitespace.
-3. Generate `id` (UUID recommended).
-4. Set `created_at`.
-5. Save to in-memory store.
-6. Return full `Story` with HTTP 201.
-
-Validation rule to add now:
-
-- if `text.strip()` is empty -> return HTTP 400 with clear detail.
-
-## Step 4: Implement `GET /stories`
-
-Behavior:
-
-- Return list of all saved stories.
-- Keep order simple (in insertion order is fine for now).
-
-## Step 5: Implement `GET /stories/{id}`
-
-Behavior:
-
-- If story exists, return it.
-- If story does not exist, return HTTP 404 with detail `"Story not found"`.
-
-## Step 6: Verify manually in Swagger UI
-
-1. Run server:
-
-```bash
-uvicorn app.main:app --reload
-```
-
-2. Open docs: `http://127.0.0.1:8000/docs`
-3. Test in order:
-   - `POST /stories`
-   - `GET /stories`
-   - `GET /stories/{id}` with real ID
-   - `GET /stories/{id}` with fake ID
-
-## Step 7: Expected responses
-
-- Missing required field in body -> HTTP 422 (FastAPI/Pydantic)
-- Empty text (your custom rule) -> HTTP 400
-- Unknown story ID -> HTTP 404
-- Success create -> HTTP 201
-
-## Example request body for `POST /stories`
-
-```json
-{
-  "title": "Dagon",
-  "author": "H. P. Lovecraft",
-  "source_url": "https://www.hplovecraft.com/writings/texts/fiction/d.aspx",
-  "text": "I am writing this under an appreciable mental strain..."
-}
-```
-
-## Milestone B done checklist
-
-- You can ingest one story and fetch it through both GET endpoints.
-- 404 is clear and intentional.
-- Validation errors are understandable.
-- Everything runs in-memory only.
-
-## Read while implementing
+## Read now
 
 - Request bodies/models: https://fastapi.tiangolo.com/tutorial/body/
 - Path params: https://fastapi.tiangolo.com/tutorial/path-params/

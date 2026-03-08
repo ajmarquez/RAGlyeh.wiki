@@ -19,6 +19,7 @@ If blocked for more than 45-60 minutes, use that milestone's fallback and keep m
 
 ### Focus now
 Get a stable FastAPI baseline with reproducible setup.
+First-time walkthrough: [Milestone A Tutorial](Milestone-A-FastAPI-Foundations-Tutorial)
 
 ### Next actions
 1. Create `.venv`, install dependencies, freeze `requirements.txt`.
@@ -73,6 +74,7 @@ Stay in-memory. Do not add DB yet.
 
 ### Focus now
 Ship first grounded `POST /ask` with citations and refusal behavior.
+First-time walkthrough: [Milestone C Tutorial](Milestone-C-Retrieval-MVP-Tutorial)
 
 ### Next actions
 1. Chunk stories and assign stable chunk IDs (`story_id:chunk_index`).
@@ -98,6 +100,7 @@ Use fixed-size chunks first; tune later.
 
 ### Focus now
 Move to realistic retrieval behavior: lexical + vector + hybrid + reranking.
+First-time walkthrough: [Milestone D Tutorial](Milestone-D-Hybrid-Retrieval-and-Reranking-Tutorial)
 
 ### Next actions
 1. Add Postgres in Docker Compose.
@@ -134,6 +137,7 @@ Start with simple hybrid score fusion (weighted lexical + vector).
 
 ### Focus now
 Measure quality and system behavior with evidence.
+First-time walkthrough: [Milestone E Tutorial](Milestone-E-Evaluation-and-Observability-Tutorial)
 
 ### Next actions
 1. Build eval set split by question type:
@@ -172,6 +176,7 @@ Start with 8-12 eval questions and expand later.
 
 ### Focus now
 Make the system trustworthy when retrieval is weak or questions are ambiguous.
+First-time walkthrough: [Milestone F Tutorial](Milestone-F-Product-Behavior-and-Demo-Tutorial)
 
 ### Next actions
 1. Build minimal demo UI connected to `POST /ask`.

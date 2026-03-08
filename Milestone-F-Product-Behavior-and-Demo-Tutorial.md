@@ -1,0 +1,46 @@
+# Milestone F Tutorial (Product Behavior + Demo)
+
+Goal: make system behavior understandable and trustworthy for users.
+
+## What you are learning
+
+- uncertainty UX and failure handling
+- citation presentation for verification
+- product behavior under ambiguity
+
+## Core principles
+
+- Prefer transparent uncertainty over confident guessing.
+- Good UX includes graceful failure states.
+- A demo should explain behavior, not just look polished.
+
+## Step-by-step
+
+1. Build minimal demo connected to `POST /ask`.
+2. Show citations clearly and consistently.
+3. Add weak-retrieval fallback behavior.
+4. Handle ambiguous prompts with clarification or explicit uncertainty.
+5. Ensure refusal behavior is user-friendly and informative.
+6. Polish README quickstart and architecture notes.
+
+## Why this matters
+
+Grounded AI quality is experienced through product behavior, not only backend metrics.
+
+## Common mistakes
+
+- Hiding uncertainty to make answers sound better
+- Showing citations that users cannot verify quickly
+- Treating UX as separate from model quality
+
+## Self-check at project end
+
+- Can users tell when the system is uncertain?
+- Can they inspect support for claims quickly?
+- Does the demo reflect grounded behavior end-to-end?
+
+## Read now
+
+- Gradio docs: https://www.gradio.app/docs
+- Streamlit docs: https://docs.streamlit.io/
+- Grounded behavior guide: https://www.anthropic.com/engineering/building-effective-agents
