@@ -44,20 +44,25 @@ Keep only one endpoint and one dependency set working first.
 
 ### Focus now
 Make ingestion and story retrieval usable before database complexity.
+If this is your first FastAPI project, follow: [Milestone B FastAPI Tutorial](Milestone-B-FastAPI-Tutorial)
 
 ### Next actions
-1. Define `StoryCreate` and `Story` models.
-2. Implement `POST /stories`.
-3. Implement `GET /stories` and `GET /stories/{id}`.
-4. Add 404 and validation responses.
+1. Define separate input/output models (`StoryCreate`, `Story`).
+2. Build an in-memory story store (no database).
+3. Implement `POST /stories` with ID generation and `created_at`.
+4. Implement `GET /stories` and `GET /stories/{id}`.
+5. Add explicit 404 and validation responses (`400/404/422`).
 
 ### Done when
 - You can ingest a text file and fetch it back through the API.
 - Bad input returns clear errors.
+- You can explain why each failure uses `400`, `404`, or `422`.
 
 ### Read now
 - Request bodies/models: https://fastapi.tiangolo.com/tutorial/body/
+- Path params: https://fastapi.tiangolo.com/tutorial/path-params/
 - Error handling: https://fastapi.tiangolo.com/tutorial/handling-errors/
+- Response model: https://fastapi.tiangolo.com/tutorial/response-model/
 
 ### Fallback
 Stay in-memory. Do not add DB yet.

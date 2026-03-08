@@ -13,6 +13,7 @@ This wiki is your step-by-step execution guide for building RAGlyeh as a grounde
 ## Pages
 
 - [Milestone Execution Guide](Milestone-Execution-Guide)
+- [Milestone B FastAPI Tutorial](Milestone-B-FastAPI-Tutorial)
 - [Reading List by Milestone](Reading-List-by-Milestone)
 
 ## Working rule
