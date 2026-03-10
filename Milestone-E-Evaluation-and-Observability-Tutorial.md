@@ -2,6 +2,43 @@
 
 Goal: make quality and latency measurable so you can improve systematically.
 
+## You need before starting
+
+- Milestone D complete
+- a stable enough pipeline to run repeatedly
+- a small question set you can curate manually
+
+## Concepts first
+
+### What is an eval?
+
+An eval is a repeatable way to check system quality.
+
+It answers:
+- did the system improve?
+- did it regress?
+- which kinds of questions fail?
+
+### What is `hit@k`?
+
+`hit@k` asks:
+- "Was the correct supporting item present in the top `k` retrieved results?"
+
+It is a retrieval metric, not a full answer metric.
+
+### What is a trace?
+
+A trace is a record of what happened during one request.
+
+It can include:
+- request ID
+- question
+- retrieved chunks
+- timings
+- answer
+
+That makes debugging possible.
+
 ## What you are learning
 
 - eval design for literary QA
@@ -43,6 +80,13 @@ Without evals and observability, tuning is guesswork and regressions go unnotice
 - Using only one eval type
 - Tracking answer quality but ignoring latency/cost
 - Not storing enough context to debug failures
+- Changing prompts or retrieval settings without saving a baseline first
+
+## Verification targets
+
+- You can run one command and get an eval report.
+- You can inspect one trace and understand what happened.
+- You can compare two runs in a concrete way.
 
 ## Self-check before Milestone F
 

@@ -2,6 +2,30 @@
 
 Goal: make system behavior understandable and trustworthy for users.
 
+## You need before starting
+
+- Milestone E complete
+- one UI tool choice
+- a stable enough backend to demo
+
+## Concepts first
+
+### Why the demo matters
+
+A demo is not extra decoration.
+
+It is where:
+- users see citations
+- users see uncertainty
+- users decide whether the system feels trustworthy
+
+### Why product behavior matters in AI systems
+
+Two systems with the same backend quality can feel very different depending on:
+- how uncertainty is shown
+- how citations are displayed
+- how failures are explained
+
 ## What you are learning
 
 - uncertainty UX and failure handling
@@ -32,6 +56,13 @@ Grounded AI quality is experienced through product behavior, not only backend me
 - Hiding uncertainty to make answers sound better
 - Showing citations that users cannot verify quickly
 - Treating UX as separate from model quality
+- Adding too many demo features instead of making the core interaction clear
+
+## Verification targets
+
+- A user can ask a question and see support quickly.
+- The UI makes it obvious when the system is uncertain.
+- The demo is simple enough that you can explain it end-to-end.
 
 ## Self-check at project end
 

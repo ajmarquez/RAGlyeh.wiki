@@ -26,6 +26,12 @@ If blocked for more than 45-60 minutes, use that milestone's fallback and keep m
 - Git
 - `curl` or Bruno for local endpoint testing
 
+### Foundational pages to read once
+- [RAG Mechanics by Milestone](RAG-Mechanics-by-Milestone)
+- [Secrets and Configuration](Secrets-and-Configuration)
+
+Read [OpenAI Setup and API Basics](OpenAI-Setup-and-API-Basics) before building `POST /ask`.
+
 ### Tools you do not need on day one
 - Docker
 - Postgres
@@ -53,6 +59,8 @@ First-time walkthrough: [Milestone A Tutorial](Milestone-A-FastAPI-Foundations-T
 - FastAPI is the web framework.
 - Uvicorn runs the app locally.
 - `uvicorn app.main:app --reload` means "import `app` from `app.main` and auto-restart on file changes."
+- A route is a function exposed over HTTP.
+- JSON is the data format your API sends and receives.
 
 ### Next actions
 1. Create `.venv`, install dependencies, freeze `requirements.txt`.
@@ -96,6 +104,7 @@ If this is your first FastAPI project, follow: [Milestone B FastAPI Tutorial](Mi
 - `404` is for missing resources.
 - `422` is FastAPI/Pydantic request-shape validation.
 - `400` is for business-rule failures such as empty story text.
+- In-memory storage disappears when the process restarts, and that is fine here.
 
 ### Next actions
 1. Define separate input/output models (`StoryCreate`, `Story`).
@@ -161,6 +170,7 @@ That is a real step up from CRUD. The right way to handle it is to build it in s
 - Grounding means the answer should come from retrieved text, not general model memory.
 - Citations are stable chunk IDs proving where the answer came from.
 - Refusal is a feature, not a bug, when context is weak.
+- `POST /search` and `POST /ask` should be thought of as separate learning steps.
 
 ### Next actions
 1. Chunk stories and assign stable chunk IDs (`story_id:chunk_index`).
@@ -202,6 +212,7 @@ First-time walkthrough: [Milestone D Tutorial](Milestone-D-Hybrid-Retrieval-and-
 - Postgres gives you persistence.
 - pgvector lets Postgres store and compare embeddings.
 - Vector retrieval finds semantically similar chunks instead of relying only on keywords.
+- Embeddings are numeric representations of text meaning.
 
 ### Next actions
 1. Add Postgres in Docker Compose.
@@ -243,6 +254,7 @@ First-time walkthrough: [Milestone E Tutorial](Milestone-E-Evaluation-and-Observ
 - Retrieval quality and answer quality are different.
 - A baseline report is necessary before tuning.
 - Traces help you inspect why one answer happened.
+- Evaluation is what prevents "it feels better" from replacing evidence.
 
 ### Next actions
 1. Build an eval set.
@@ -284,6 +296,7 @@ First-time walkthrough: [Milestone F Tutorial](Milestone-F-Product-Behavior-and-
 - A demo should make answers easy to inspect.
 - Citations and uncertainty handling are part of the product.
 - Optional provider switching should stay optional.
+- The user experience is part of system quality.
 
 ### Next actions
 1. Build minimal demo UI connected to `POST /ask`.

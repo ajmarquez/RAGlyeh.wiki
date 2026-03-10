@@ -15,6 +15,33 @@ Goal: build a clean in-memory story API before introducing database complexity.
 - In-memory storage is temporary by design and that is acceptable here.
 - This milestone is about API design, not persistence.
 
+### What is a schema here?
+
+In this project, a schema is a Pydantic model used for:
+- validating input
+- shaping output
+- making the API contract explicit
+
+### Why separate request and response models?
+
+Even if the fields look similar today, they serve different jobs.
+
+Example:
+- request model: what the client is allowed to send
+- response model: what the server returns after adding fields like `id` and `created_at`
+
+### Why in-memory first?
+
+Because persistence is not the lesson yet.
+
+If you mix:
+- API design
+- validation
+- routing
+- database setup
+
+you will create too many failure sources at once.
+
 ## What you are learning
 
 - API contract design (input vs output models)
@@ -79,6 +106,33 @@ Add `GET /stories` and `GET /stories/{id}` once creation works.
 ### Step B5: Error behavior
 Only after happy-path success, clean up the `400`, `404`, and `422` cases.
 
+## Python and FastAPI concepts used here
+
+### Dictionary as temporary store
+
+This is the first repository, even if it is very simple.
+
+Example mental model:
+- key = story ID
+- value = story object
+
+### Function annotations
+
+FastAPI uses Python type hints heavily.
+
+That means route signatures are not just documentation. They help:
+- request validation
+- editor support
+- generated API docs
+
+### Status codes
+
+Use them intentionally:
+- `201` means a new resource was created
+- `404` means the resource does not exist
+- `422` means the request body shape is invalid
+- `400` means the body shape is valid but the content breaks a business rule
+
 ## Why this matters
 
 Most backend issues later come from unclear contracts, not from missing infrastructure. This milestone locks API behavior first.
@@ -88,6 +142,7 @@ Most backend issues later come from unclear contracts, not from missing infrastr
 - Using one model for both request and response
 - Returning `200` for everything
 - Mixing DB concerns into basic API milestone
+- Treating `422` and `400` as the same thing
 
 ## Expected response rules
 

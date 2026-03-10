@@ -28,6 +28,7 @@ If you are optimizing for the easiest beginner path, use one hosted provider fir
 - chunking and citation discipline
 - lexical retrieval fundamentals
 - grounded prompting and uncertainty handling
+- model integration and secret handling
 
 ## Core principles
 
@@ -61,6 +62,11 @@ Start with:
 
 Do not start with fancy splitting. You are validating the pipeline first.
 
+Why fixed-size first:
+- easier to implement
+- easier to debug
+- easier to compare across runs
+
 ### Step C2: Retrieval before generation
 Build `POST /search` before `POST /ask`.
 
@@ -74,8 +80,21 @@ Your first `POST /ask` can be simple:
 - strict prompt
 - return `answer` and cited `chunk_id`
 
+Suggested prompt behavior:
+- answer only from the context
+- if the answer is not supported, say you do not know
+- do not invent details outside the context
+
 ### Step C4: Refusal behavior
 Test unsupported questions on purpose. This is not a corner case.
+
+### Step C5: Expand carefully
+Only after the first answer path works:
+- move from top 1 chunk to top k chunks
+- consider overlap tuning
+- improve lexical scoring
+
+Do not add vectors yet. That is Milestone D.
 
 ## Verification targets
 
@@ -83,6 +102,14 @@ Test unsupported questions on purpose. This is not a corner case.
 - `POST /ask` returns answer plus citations for supported questions.
 - unsupported questions return uncertainty or refusal.
 - you can inspect which chunks were used for one answer.
+
+## OpenAI and secret-handling checkpoints
+
+Before you debug answer quality, confirm:
+- your API key is loaded from `.env`
+- your model name is configured in one place
+- your route is not hardcoding secrets
+- a missing key fails clearly
 
 ## Why this matters
 
@@ -102,6 +129,8 @@ If using a hosted provider:
 - `.env`
 - provider API key
 - a small model client wrapper
+- see [Secrets and Configuration](Secrets-and-Configuration)
+- see [OpenAI Setup and API Basics](OpenAI-Setup-and-API-Basics)
 
 If using Ollama:
 - Ollama installed
@@ -114,6 +143,7 @@ If using Ollama:
 - Do unsupported queries refuse appropriately?
 - Can you reproduce the same answer context twice?
 - Do you understand which part needs an LLM connection and which part does not?
+- Can you explain why `POST /search` should be debugged before `POST /ask`?
 
 ## Read now
 
