@@ -5,13 +5,35 @@ Use this guide every work session to know exactly what to focus on next.
 ## Session loop (use every time)
 
 1. Pick your current milestone.
-2. Take the first unfinished action.
-3. Read only the "Read now" links for that action.
-4. Implement one small vertical slice.
-5. Verify behavior locally.
-6. Mark it done.
+2. Read "You need before starting" and "Concepts first".
+3. Take the first unfinished action.
+4. Read only the "Read now" links for that action.
+5. Implement one small vertical slice.
+6. Verify behavior locally.
+7. Mark it done.
 
 If blocked for more than 45-60 minutes, use that milestone's fallback and keep momentum.
+
+---
+
+## Before you start
+
+### Core tools used across the project
+- Python
+- `.venv`
+- FastAPI
+- Uvicorn
+- Git
+- `curl` or Bruno for local endpoint testing
+
+### Tools you do not need on day one
+- Docker
+- Postgres
+- pgvector
+- embeddings
+- an LLM API key
+
+These are introduced later on purpose. Do not front-load them.
 
 ---
 
@@ -21,11 +43,27 @@ If blocked for more than 45-60 minutes, use that milestone's fallback and keep m
 Get a stable FastAPI baseline with reproducible setup.
 First-time walkthrough: [Milestone A Tutorial](Milestone-A-FastAPI-Foundations-Tutorial)
 
+### You need before starting
+- Python installed
+- terminal access
+- `.venv`
+- `requirements.txt`
+
+### Concepts first
+- FastAPI is the web framework.
+- Uvicorn runs the app locally.
+- `uvicorn app.main:app --reload` means "import `app` from `app.main` and auto-restart on file changes."
+
 ### Next actions
 1. Create `.venv`, install dependencies, freeze `requirements.txt`.
 2. Implement `GET /health` -> `{ "status": "ok" }`.
 3. Run with hot reload: `uvicorn app.main:app --reload`.
 4. Ensure structure exists: `app/`, `scripts/`, `data/`.
+
+### Verification
+- Service boots cleanly.
+- `/health` returns expected JSON.
+- Setup is reproducible from scratch.
 
 ### Done when
 - Service boots cleanly.
@@ -47,12 +85,30 @@ Keep only one endpoint and one dependency set working first.
 Make ingestion and story retrieval usable before database complexity.
 If this is your first FastAPI project, follow: [Milestone B FastAPI Tutorial](Milestone-B-FastAPI-Tutorial)
 
+### You need before starting
+- Milestone A complete
+- one or two local `.txt` files or pasted text samples
+- in-memory storage only
+
+### Concepts first
+- Pydantic models act as your API DTOs.
+- `POST` creates data and `GET` reads data.
+- `404` is for missing resources.
+- `422` is FastAPI/Pydantic request-shape validation.
+- `400` is for business-rule failures such as empty story text.
+
 ### Next actions
 1. Define separate input/output models (`StoryCreate`, `Story`).
 2. Build an in-memory story store (no database).
 3. Implement `POST /stories` with ID generation and `created_at`.
 4. Implement `GET /stories` and `GET /stories/{id}`.
 5. Add explicit 404 and validation responses (`400/404/422`).
+
+### Verification
+- You can create a story and receive `201`.
+- `GET /stories` returns a list.
+- `GET /stories/{id}` returns the created story.
+- Bad input returns `400`, `404`, or `422` intentionally.
 
 ### Done when
 - You can ingest a text file and fetch it back through the API.
@@ -76,12 +132,47 @@ Stay in-memory. Do not add DB yet.
 Ship first grounded `POST /ask` with citations and refusal behavior.
 First-time walkthrough: [Milestone C Tutorial](Milestone-C-Retrieval-MVP-Tutorial)
 
+### Why this milestone is a bigger jump
+Milestone C combines:
+- chunking
+- retrieval
+- model integration
+- grounded answer behavior
+
+That is a real step up from CRUD. The right way to handle it is to build it in smaller slices, not to rush all parts at once.
+
+### You need before starting
+- Milestone B complete
+- at least one real story already ingested
+- enough text to produce multiple chunks
+- a decision about your first LLM provider
+
+### Tools and accounts required
+- `POST /search`: no external account required
+- `POST /ask`: requires an LLM connection
+- good first options:
+  - OpenAI API key
+  - Anthropic API key
+  - local Ollama install with a pulled model
+
+### Concepts first
+- Chunking breaks long text into retrievable units.
+- Retrieval finds candidate chunks for a question.
+- Grounding means the answer should come from retrieved text, not general model memory.
+- Citations are stable chunk IDs proving where the answer came from.
+- Refusal is a feature, not a bug, when context is weak.
+
 ### Next actions
 1. Chunk stories and assign stable chunk IDs (`story_id:chunk_index`).
-2. Implement lexical/BM25-style retrieval (`POST /search`).
+2. Implement keyword or lexical retrieval (`POST /search`).
 3. Implement `POST /ask` using retrieved context.
 4. Return `{ answer, citations }`.
 5. Enforce "I don't know" when support is insufficient.
+
+### Verification
+- `POST /search` returns sensible chunks without using any LLM.
+- `POST /ask` returns an answer with citations for supported questions.
+- Unsupported questions refuse or show uncertainty.
 
 ### Done when
 - Answers include citations.
@@ -99,37 +190,41 @@ Use fixed-size chunks first; tune later.
 ## Milestone D - Persistence + Hybrid Retrieval + Reranking
 
 ### Focus now
-Move to realistic retrieval behavior: lexical + vector + hybrid + reranking.
+Move from in-memory retrieval to persistent storage and vector search.
 First-time walkthrough: [Milestone D Tutorial](Milestone-D-Hybrid-Retrieval-and-Reranking-Tutorial)
+
+### You need before starting
+- Milestone C complete
+- Docker installed
+- an embeddings source, hosted or local
+
+### Concepts first
+- Postgres gives you persistence.
+- pgvector lets Postgres store and compare embeddings.
+- Vector retrieval finds semantically similar chunks instead of relying only on keywords.
 
 ### Next actions
 1. Add Postgres in Docker Compose.
-2. Persist stories/chunks with metadata:
-   - `title`, `author`, `publication_year`, `source_url`
-   - `entities`, `setting`, `motifs`
+2. Persist stories and chunks.
 3. Enable pgvector and store embeddings.
 4. Implement vector retrieval.
-5. Implement hybrid retrieval by combining keyword + vector candidate sets.
-6. Add metadata-aware filtering.
-7. Add reranking flow:
-   - retrieve candidate set
-   - rerank candidates
-   - pass top reranked chunks to generation
-8. Compare lexical vs vector vs hybrid, before and after reranking.
+5. Compare keyword vs vector retrieval on the same questions.
+
+### Verification
+- Stories and chunks survive app restarts.
+- Vector retrieval works for at least a few semantic queries.
+- You can compare keyword vs vector results side by side.
 
 ### Done when
-- All retrieval modes run (`lexical`, `vector`, `hybrid`).
-- Metadata filters help debugging/exact lookup.
-- Reranking gives measurable improvement on some queries.
+- Vector retrieval works and can be compared against keyword retrieval.
 
 ### Read now
 - PostgreSQL docs: https://www.postgresql.org/docs/
 - pgvector docs: https://github.com/pgvector/pgvector
-- Hybrid retrieval intro: https://www.pinecone.io/learn/hybrid-search-intro/
-- Reranking intro: https://www.pinecone.io/learn/series/rag/rerankers/
+- OpenAI embeddings guide: https://platform.openai.com/docs/guides/embeddings
 
 ### Fallback
-Start with simple hybrid score fusion (weighted lexical + vector).
+Keep the schema simple. Persist only stories and chunks first, then add embeddings.
 
 ---
 
@@ -139,24 +234,27 @@ Start with simple hybrid score fusion (weighted lexical + vector).
 Measure quality and system behavior with evidence.
 First-time walkthrough: [Milestone E Tutorial](Milestone-E-Evaluation-and-Observability-Tutorial)
 
+### You need before starting
+- Milestone D complete
+- a small stable question set
+- the ability to run scripts locally
+
+### Concepts first
+- Retrieval quality and answer quality are different.
+- A baseline report is necessary before tuning.
+- Traces help you inspect why one answer happened.
+
 ### Next actions
-1. Build eval set split by question type:
-   - factual
-   - comparative
-   - interpretive
-   - refusal/unsupported
+1. Build an eval set.
 2. Add retrieval eval metrics (`hit@k`, etc.).
 3. Add full answer eval with citation-grounding checks.
 4. Save baseline report before tuning.
 5. Add request IDs and traces.
-6. Log per-request ops metrics:
-   - retrieval time
-   - generation time
-   - chunks retrieved
-   - prompt tokens
-   - completion tokens
-   - refusal rate
-7. Add a trace inspection endpoint/view.
+6. Add a trace inspection endpoint/view.
+
+### Verification
+- You can run an eval script and get a report.
+- You can inspect one failed answer and see enough information to debug it.
 
 ### Done when
 - You can explain regressions with metrics/traces.
@@ -178,17 +276,28 @@ Start with 8-12 eval questions and expand later.
 Make the system trustworthy when retrieval is weak or questions are ambiguous.
 First-time walkthrough: [Milestone F Tutorial](Milestone-F-Product-Behavior-and-Demo-Tutorial)
 
+### You need before starting
+- Milestone E complete
+- one UI choice: Gradio or Streamlit
+
+### Concepts first
+- A demo should make answers easy to inspect.
+- Citations and uncertainty handling are part of the product.
+- Optional provider switching should stay optional.
+
 ### Next actions
 1. Build minimal demo UI connected to `POST /ask`.
-2. Improve citation UX so support is easy to verify.
-3. Add weak-retrieval fallback behavior.
-4. Handle ambiguity with clarification or explicit uncertainty.
-5. Polish README quickstart + architecture notes.
+2. Show answer plus citations clearly.
+3. Optionally add provider switching.
+4. Polish README quickstart + architecture notes.
+5. Explain how to reuse the system with another document set.
+
+### Verification
+- Someone can run the demo locally without reading much code.
+- The demo makes answers and citations easy to inspect.
 
 ### Done when
-- Demo exposes uncertainty clearly.
-- Citation support is easy to inspect.
-- Failure behavior is graceful, not overconfident.
+- A small demo UI makes the project easy to show to others.
 
 ### Read now
 - Gradio docs: https://www.gradio.app/docs
@@ -196,7 +305,7 @@ First-time walkthrough: [Milestone F Tutorial](Milestone-F-Product-Behavior-and-
 - Grounded agent behavior: https://www.anthropic.com/engineering/building-effective-agents
 
 ### Fallback
-Keep one provider and one UI path until behavior is stable.
+Keep one provider and one UI path until the demo is solid.
 
 ---
 

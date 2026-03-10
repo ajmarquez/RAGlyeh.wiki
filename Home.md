@@ -1,14 +1,15 @@
 # RAGlyeh Wiki
 
-This wiki is your step-by-step execution guide for building RAGlyeh as a grounded AI systems lab.
+This wiki is your step-by-step execution guide for building RAGlyeh as a beginner-friendly Lovecraft RAG project.
 
 ## Start here
 
 1. Open [Milestone Execution Guide](Milestone-Execution-Guide).
 2. Find your current milestone (A-F).
-3. Execute the first unchecked "Next action".
-4. Read only the linked docs for that action.
-5. Do not move to the next milestone until the "Done when" gate is met.
+3. Read the "Concepts first" and "You need before starting" sections for that milestone.
+4. Execute the first unchecked next action.
+5. Verify the behavior locally before moving on.
+6. Do not move to the next milestone until the "Done when" gate is met.
 
 ## Pages
 
@@ -24,3 +25,10 @@ This wiki is your step-by-step execution guide for building RAGlyeh as a grounde
 ## Working rule
 
 Depth over tool sprawl. Finish one milestone cleanly before adding new tooling.
+
+## What this wiki should do for you
+
+- Explain what each milestone is actually teaching.
+- Tell you which tools, accounts, and files you need before you start.
+- Keep the early milestones simple so progress is visible quickly.
+- Make later milestones slower on purpose, because persistence, embeddings, evals, and traces are more complex.

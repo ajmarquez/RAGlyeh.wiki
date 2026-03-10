@@ -2,6 +2,19 @@
 
 Goal: build a clean in-memory story API before introducing database complexity.
 
+## You need before starting
+
+- Milestone A complete
+- a running FastAPI app
+- one or two sample text snippets or `.txt` files
+
+## Concepts first
+
+- Your request schema is the write DTO.
+- Your response schema is the read DTO.
+- In-memory storage is temporary by design and that is acceptable here.
+- This milestone is about API design, not persistence.
+
 ## What you are learning
 
 - API contract design (input vs output models)
@@ -16,16 +29,55 @@ Goal: build a clean in-memory story API before introducing database complexity.
 
 ## Step-by-step
 
-1. Create models (`StoryCreate`, `Story`).
-2. Add in-memory store (`dict[str, Story]`).
-3. Implement `POST /stories`:
+1. Confirm `GET /health` still works before you edit more code.
+2. Create models (`StoryCreate`, `Story`).
+3. Add in-memory store (`dict[str, Story]`).
+4. Implement `POST /stories`:
    - validate text
    - generate ID
    - set `created_at`
    - return `201`
-4. Implement `GET /stories`.
-5. Implement `GET /stories/{id}` with `404` if missing.
-6. Validate behavior in Swagger (`/docs`).
+5. Implement `GET /stories`.
+6. Implement `GET /stories/{id}` with `404` if missing.
+7. Validate behavior in Swagger (`/docs`) or Bruno.
+
+## Concrete route behavior to aim for
+
+### `POST /stories`
+- input:
+  - `title`
+  - optional `author`
+  - optional `source_url`
+  - `text`
+- output:
+  - generated `id`
+  - stored story fields
+  - `created_at`
+
+### `GET /stories`
+- returns a list
+- returns `[]` when there are no stories
+
+### `GET /stories/{id}`
+- returns one story when found
+- returns `404` when missing
+
+## Suggested implementation order
+
+### Step B1: Schemas
+Use separate request and response schemas even if fields overlap.
+
+### Step B2: Store
+Use one module-level dictionary keyed by story ID.
+
+### Step B3: Create route
+Get `POST /stories` working before the read routes.
+
+### Step B4: Read routes
+Add `GET /stories` and `GET /stories/{id}` once creation works.
+
+### Step B5: Error behavior
+Only after happy-path success, clean up the `400`, `404`, and `422` cases.
 
 ## Why this matters
 
@@ -44,6 +96,38 @@ Most backend issues later come from unclear contracts, not from missing infrastr
 - missing story ID -> `404`
 - successful create -> `201`
 
+## Verification commands
+
+### Create a story
+
+```bash
+curl -X POST http://127.0.0.1:8000/stories \
+  -H "Content-Type: application/json" \
+  -d '{
+    "title": "The Call of Cthulhu",
+    "author": "H. P. Lovecraft",
+    "text": "The most merciful thing in the world..."
+  }'
+```
+
+### List stories
+
+```bash
+curl http://127.0.0.1:8000/stories
+```
+
+### Get one story
+
+```bash
+curl http://127.0.0.1:8000/stories/YOUR_STORY_ID
+```
+
+## Checkpoints against this codebase
+
+- Story routes belong in `app/api/routes/stories.py`
+- Pydantic models currently live in `app/models/story.py`
+- `app/main.py` should stay focused on app setup and router wiring
+
 ## Self-check before Milestone C
 
 - Can you ingest and retrieve a story end-to-end?
@@ -56,3 +140,4 @@ Most backend issues later come from unclear contracts, not from missing infrastr
 - Path params: https://fastapi.tiangolo.com/tutorial/path-params/
 - Error handling: https://fastapi.tiangolo.com/tutorial/handling-errors/
 - Response model: https://fastapi.tiangolo.com/tutorial/response-model/
+- Pydantic models: https://docs.pydantic.dev/latest/concepts/models/
