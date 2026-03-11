@@ -1,10 +1,10 @@
-# Phase 2 Tutorial: FastAPI Startup Basics
+# Phase 02 Tutorial: FastAPI Startup Basics
 
 Goal: boot the application locally and expose the first endpoint.
 
 ## Before you start
 
-- Phase 1 complete
+- Phase 01 complete
 - `.venv` activated
 - `fastapi` and `uvicorn` installed
 
@@ -92,4 +92,4 @@ Expected response:
 
 ## Next phase
 
-Move to [Phase 3 Tutorial: Request and Response Thinking](Phase-3-Request-and-Response-Thinking).
+Move to [Phase 03 Tutorial: Request and Response Thinking](Phase-03-Request-and-Response-Thinking).

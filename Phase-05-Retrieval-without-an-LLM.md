@@ -1,10 +1,10 @@
-# Phase 5 Tutorial: Retrieval without an LLM
+# Phase 05 Tutorial: Retrieval without an LLM
 
 Goal: build chunking and `POST /search` so retrieval can be debugged independently from generation.
 
 ## Before you start
 
-- Phase 4 complete
+- Phase 04 complete
 - at least one ingested story with enough text to split into multiple chunks
 
 ## Tools, libraries, and services required
@@ -84,4 +84,4 @@ You want to see:
 
 ## Next phase
 
-Move to [Phase 6 Tutorial: Secrets and Hosted Model Setup](Phase-6-Secrets-and-Hosted-Model-Setup).
+Move to [Phase 06 Tutorial: Secrets and Hosted Model Setup](Phase-06-Secrets-and-Hosted-Model-Setup).

@@ -1,10 +1,10 @@
-# Phase 4 Tutorial: Ingestion and Local Data Handling
+# Phase 04 Tutorial: Ingestion and Local Data Handling
 
 Goal: finish the usable story API by handling local text input, retrieval by ID, and intentional error behavior.
 
 ## Before you start
 
-- Phase 3 complete
+- Phase 03 complete
 - `POST /stories` and `GET /stories` working
 - one or two local `.txt` files available
 
@@ -28,7 +28,7 @@ Ingestion means taking raw local text and turning it into application data your 
 
 ### Why is in-memory storage still acceptable?
 
-Because the lesson here is still API design and behavior. Data loss on restart is acceptable until Phase 8.
+Because the lesson here is still API design and behavior. Data loss on restart is acceptable until Phase 08.
 
 ## What you are learning
 
@@ -90,4 +90,4 @@ Negative checks:
 
 ## Next phase
 
-Move to [Phase 5 Tutorial: Retrieval without an LLM](Phase-5-Retrieval-without-an-LLM).
+Move to [Phase 05 Tutorial: Retrieval without an LLM](Phase-05-Retrieval-without-an-LLM).

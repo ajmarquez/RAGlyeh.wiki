@@ -17,7 +17,7 @@ So this wiki uses 12 numbered phases and gives each phase its own working page.
 
 ## The expanded path
 
-### Phase 1: Python and environment basics
+### Phase 01: Python and environment basics
 
 Learn:
 - virtual environments
@@ -31,7 +31,7 @@ Build:
 - `.gitignore`
 - root folders for `app/`, `data/`, and `scripts/`
 
-### Phase 2: FastAPI startup basics
+### Phase 02: FastAPI startup basics
 
 Learn:
 - what FastAPI is
@@ -44,7 +44,7 @@ Build:
 - local server startup with reload
 - first check through `curl` or `/docs`
 
-### Phase 3: Request and response thinking
+### Phase 03: Request and response thinking
 
 Learn:
 - request DTOs versus response DTOs
@@ -57,7 +57,7 @@ Build:
 - `POST /stories`
 - `GET /stories`
 
-### Phase 4: Ingestion and local data handling
+### Phase 04: Ingestion and local data handling
 
 Learn:
 - how local text files become application data
@@ -69,7 +69,7 @@ Build:
 - `GET /stories/{id}`
 - explicit validation and error handling
 
-### Phase 5: Retrieval without an LLM
+### Phase 05: Retrieval without an LLM
 
 Learn:
 - chunking
@@ -82,7 +82,7 @@ Build:
 - chunking function
 - `POST /search`
 
-### Phase 6: Secrets and hosted model setup
+### Phase 06: Secrets and hosted model setup
 
 Learn:
 - `.env`
@@ -95,7 +95,7 @@ Build:
 - OpenAI or alternative provider setup
 - isolated model connectivity test
 
-### Phase 7: First grounded answer
+### Phase 07: First grounded answer
 
 Learn:
 - prompt construction
@@ -108,7 +108,7 @@ Build:
 - answer plus citations
 - explicit “I don’t know” behavior
 
-### Phase 8: Persistence
+### Phase 08: Persistence
 
 Learn:
 - why in-memory data disappears
@@ -121,7 +121,7 @@ Build:
 - stories and chunks in the database
 - retrieval backed by persistent data
 
-### Phase 9: Embeddings and vector search
+### Phase 09: Embeddings and vector search
 
 Learn:
 - embeddings
@@ -178,15 +178,15 @@ Build:
 ## Recommended order if learning is the priority
 
 Use the numbered order exactly:
-1. Phase 1
-2. Phase 2
-3. Phase 3
-4. Phase 4
-5. Phase 5
-6. Phase 6
-7. Phase 7
-8. Phase 8
-9. Phase 9
+1. Phase 01
+2. Phase 02
+3. Phase 03
+4. Phase 04
+5. Phase 05
+6. Phase 06
+7. Phase 07
+8. Phase 08
+9. Phase 09
 10. Phase 10
 11. Phase 11
 12. Phase 12

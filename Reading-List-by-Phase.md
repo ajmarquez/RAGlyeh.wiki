@@ -2,7 +2,7 @@
 
 Use this list in phase order. Do not try to read everything up front.
 
-## Read once before Phase 1
+## Read once before Phase 01
 
 - [Expanded Learning Path](Expanded-Learning-Path)
 - [RAG Mechanics by Phase](RAG-Mechanics-by-Phase)

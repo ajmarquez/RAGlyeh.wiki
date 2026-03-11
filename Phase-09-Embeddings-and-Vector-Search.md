@@ -1,10 +1,10 @@
-# Phase 9 Tutorial: Embeddings and Vector Search
+# Phase 09 Tutorial: Embeddings and Vector Search
 
 Goal: add embeddings and vector retrieval so the system can search by semantic similarity as well as keywords.
 
 ## Before you start
 
-- Phase 8 complete
+- Phase 08 complete
 - Postgres already working locally
 - stories and chunks already stored persistently
 

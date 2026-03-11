@@ -1,18 +1,18 @@
-# Phase 7 Tutorial: First Grounded Answer
+# Phase 07 Tutorial: First Grounded Answer
 
 Goal: build `POST /ask` so the system answers from retrieved context and returns citations.
 
 ## Before you start
 
-- Phase 5 complete
-- Phase 6 complete
+- Phase 05 complete
+- Phase 06 complete
 - `POST /search` already working
 - model connectivity already verified
 
 ## Tools, libraries, and services required
 
-- retrieval pipeline from Phase 5
-- provider setup from Phase 6
+- retrieval pipeline from Phase 05
+- provider setup from Phase 06
 
 ## Concepts first
 
@@ -37,13 +37,13 @@ Because when context is weak, a confident answer is worse than an explicit “I 
 ## Step-by-step
 
 1. Create request and response schemas for `POST /ask`.
-2. Reuse retrieval from Phase 5 instead of inventing a separate path.
+2. Reuse retrieval from Phase 05 instead of inventing a separate path.
 3. Start with top 1 chunk or a very small `top_k`.
 4. Build a strict prompt that says:
    - answer only from the provided context
    - cite the chunk IDs used
    - say you do not know when the answer is unsupported
-5. Call the provider client from Phase 6.
+5. Call the provider client from Phase 06.
 6. Return structured output such as:
    - `answer`
    - `citations`
@@ -80,4 +80,4 @@ Unsupported question:
 
 ## Next phase
 
-Move to [Phase 8 Tutorial: Persistence](Phase-8-Persistence).
+Move to [Phase 08 Tutorial: Persistence](Phase-08-Persistence).

@@ -6,10 +6,10 @@ This page explains what you actually need in order to use OpenAI for Phases 6-9 
 
 OpenAI is not needed for:
 - Phases 1-4
-- `POST /search` in Phase 5
+- `POST /search` in Phase 05
 
 OpenAI is needed when:
-- you build `POST /ask` with a hosted model in Phase 7
+- you build `POST /ask` with a hosted model in Phase 07
 - you later add hosted embeddings in Phases 8-9
 
 ## What you need
@@ -68,7 +68,7 @@ Do not confuse them.
 
 A prompt is the instruction and context you send to the model.
 
-For Phase 7, your prompt should make the rules explicit:
+For Phase 07, your prompt should make the rules explicit:
 - answer only from the provided context
 - if the context is insufficient, say so
 - do not invent support
@@ -124,7 +124,7 @@ What to check first:
 - Do not add embeddings before `POST /ask` works with keyword retrieval.
 - Do not hide model failures behind generic "something went wrong" behavior while you are learning.
 
-## What success looks like in Phase 7
+## What success looks like in Phase 07
 
 You know your OpenAI setup is working when:
 - the app can read the API key from configuration

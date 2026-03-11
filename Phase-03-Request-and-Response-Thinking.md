@@ -1,10 +1,10 @@
-# Phase 3 Tutorial: Request and Response Thinking
+# Phase 03 Tutorial: Request and Response Thinking
 
 Goal: define the API contract for stories and build the first create/list behavior in memory.
 
 ## Before you start
 
-- Phase 2 complete
+- Phase 02 complete
 - `/health` running locally
 
 ## Tools, libraries, and services required
@@ -110,4 +110,4 @@ curl http://127.0.0.1:8000/stories
 
 ## Next phase
 
-Move to [Phase 4 Tutorial: Ingestion and Local Data Handling](Phase-4-Ingestion-and-Local-Data-Handling).
+Move to [Phase 04 Tutorial: Ingestion and Local Data Handling](Phase-04-Ingestion-and-Local-Data-Handling).

@@ -1,10 +1,10 @@
-# Phase 8 Tutorial: Persistence
+# Phase 08 Tutorial: Persistence
 
 Goal: move stories and chunks from in-memory storage into Postgres so data survives restarts.
 
 ## Before you start
 
-- Phase 7 complete
+- Phase 07 complete
 - Docker installed
 - retrieval flow working in memory
 
@@ -80,4 +80,4 @@ It is the part of the code that reads and writes data so routes do not need to k
 
 ## Next phase
 
-Move to [Phase 9 Tutorial: Embeddings and Vector Search](Phase-9-Embeddings-and-Vector-Search).
+Move to [Phase 09 Tutorial: Embeddings and Vector Search](Phase-09-Embeddings-and-Vector-Search).

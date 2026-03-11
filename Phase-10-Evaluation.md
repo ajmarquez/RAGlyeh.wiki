@@ -4,7 +4,7 @@ Goal: make retrieval and answer quality measurable with a repeatable question se
 
 ## Before you start
 
-- Phase 9 complete
+- Phase 09 complete
 - retrieval and answer flows working end to end
 
 ## Tools, libraries, and services required

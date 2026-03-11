@@ -1,4 +1,4 @@
-# Phase 1 Tutorial: Python and Environment Basics
+# Phase 01 Tutorial: Python and Environment Basics
 
 Goal: create a clean, reproducible Python project environment before writing application code.
 
@@ -111,4 +111,4 @@ RAGlyeh/
 
 ## Next phase
 
-Move to [Phase 2 Tutorial: FastAPI Startup Basics](Phase-2-FastAPI-Startup-Basics).
+Move to [Phase 02 Tutorial: FastAPI Startup Basics](Phase-02-FastAPI-Startup-Basics).

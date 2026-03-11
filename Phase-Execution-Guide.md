@@ -38,59 +38,59 @@ These are introduced later on purpose.
 
 ## Phase map
 
-### Phase 1 - Python and environment basics
+### Phase 01 - Python and environment basics
 
 Focus: reproducible local Python setup.
-Main page: [Phase 1 Tutorial](Phase-1-Python-and-Environment-Basics)
+Main page: [Phase 01 Tutorial](Phase-01-Python-and-Environment-Basics)
 External services required: none.
 
-### Phase 2 - FastAPI startup basics
+### Phase 02 - FastAPI startup basics
 
 Focus: first running API endpoint.
-Main page: [Phase 2 Tutorial](Phase-2-FastAPI-Startup-Basics)
+Main page: [Phase 02 Tutorial](Phase-02-FastAPI-Startup-Basics)
 External services required: none.
 
-### Phase 3 - Request and response thinking
+### Phase 03 - Request and response thinking
 
 Focus: API contracts, schemas, and first create/list flows.
-Main page: [Phase 3 Tutorial](Phase-3-Request-and-Response-Thinking)
+Main page: [Phase 03 Tutorial](Phase-03-Request-and-Response-Thinking)
 External services required: none.
 
-### Phase 4 - Ingestion and local data handling
+### Phase 04 - Ingestion and local data handling
 
 Focus: reading local text, retrieving by ID, and intentional errors.
-Main page: [Phase 4 Tutorial](Phase-4-Ingestion-and-Local-Data-Handling)
+Main page: [Phase 04 Tutorial](Phase-04-Ingestion-and-Local-Data-Handling)
 External services required: none.
 
-### Phase 5 - Retrieval without an LLM
+### Phase 05 - Retrieval without an LLM
 
 Focus: chunking and `POST /search` without model calls.
-Main page: [Phase 5 Tutorial](Phase-5-Retrieval-without-an-LLM)
+Main page: [Phase 05 Tutorial](Phase-05-Retrieval-without-an-LLM)
 External services required: none.
 
-### Phase 6 - Secrets and hosted model setup
+### Phase 06 - Secrets and hosted model setup
 
 Focus: `.env`, API keys, config, and isolated provider connectivity.
-Main page: [Phase 6 Tutorial](Phase-6-Secrets-and-Hosted-Model-Setup)
+Main page: [Phase 06 Tutorial](Phase-06-Secrets-and-Hosted-Model-Setup)
 External services required: one model provider or a local model runtime.
 Reference pages: [Secrets and Configuration](Secrets-and-Configuration), [OpenAI Setup and API Basics](OpenAI-Setup-and-API-Basics)
 
-### Phase 7 - First grounded answer
+### Phase 07 - First grounded answer
 
 Focus: `POST /ask` with context, citations, and refusal behavior.
-Main page: [Phase 7 Tutorial](Phase-7-First-Grounded-Answer)
-External services required: same provider or local model runtime from Phase 6.
+Main page: [Phase 07 Tutorial](Phase-07-First-Grounded-Answer)
+External services required: same provider or local model runtime from Phase 06.
 
-### Phase 8 - Persistence
+### Phase 08 - Persistence
 
 Focus: Postgres and data surviving restarts.
-Main page: [Phase 8 Tutorial](Phase-8-Persistence)
+Main page: [Phase 08 Tutorial](Phase-08-Persistence)
 External services required: Docker, Postgres.
 
-### Phase 9 - Embeddings and vector search
+### Phase 09 - Embeddings and vector search
 
 Focus: embedding storage and semantic retrieval.
-Main page: [Phase 9 Tutorial](Phase-9-Embeddings-and-Vector-Search)
+Main page: [Phase 09 Tutorial](Phase-09-Embeddings-and-Vector-Search)
 External services required: pgvector and one embedding source.
 
 ### Phase 10 - Evaluation

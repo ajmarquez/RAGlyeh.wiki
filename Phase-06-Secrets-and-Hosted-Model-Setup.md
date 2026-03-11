@@ -1,10 +1,10 @@
-# Phase 6 Tutorial: Secrets and Hosted Model Setup
+# Phase 06 Tutorial: Secrets and Hosted Model Setup
 
 Goal: add a safe configuration layer and verify that your app can talk to a model provider before you wire `/ask`.
 
 ## Before you start
 
-- Phase 5 complete
+- Phase 05 complete
 - you have chosen a provider for your first model call
 
 ## Tools, libraries, and services required
@@ -32,7 +32,7 @@ Because configuration changes by environment, and secrets should not live in sou
 
 ### Why test provider connectivity before `/ask`?
 
-Because Phase 7 should debug grounding behavior, not secret loading and account setup at the same time.
+Because Phase 07 should debug grounding behavior, not secret loading and account setup at the same time.
 
 ### Generation model versus embedding model
 
@@ -91,4 +91,4 @@ You should be able to answer these questions with evidence:
 
 ## Next phase
 
-Move to [Phase 7 Tutorial: First Grounded Answer](Phase-7-First-Grounded-Answer).
+Move to [Phase 07 Tutorial: First Grounded Answer](Phase-07-First-Grounded-Answer).
