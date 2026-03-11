@@ -117,9 +117,9 @@ Without evals and observability, tuning is guesswork and regressions go unnotice
 - You can inspect one trace and understand what happened.
 - You can compare two runs in a concrete way.
 
-## Related docs for this milestone
+## Related docs for this phase group
 
-- [RAG Mechanics by Phase](RAG-Mechanics-by-Milestone)
+- [RAG Mechanics by Phase](RAG-Mechanics-by-Phase)
 
 ## Self-check before Phase 12
 

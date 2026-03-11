@@ -52,7 +52,7 @@ This is different from keyword retrieval:
 
 ### Why not start here?
 
-Because this milestone adds:
+Because this phase group adds:
 - Docker
 - Postgres
 - pgvector
@@ -126,9 +126,9 @@ This milestone teaches the transition from a learning prototype to a more realis
 - Vector retrieval returns useful results for at least some semantic questions.
 - You can compare keyword and vector retrieval on the same examples.
 
-## Related docs for this milestone
+## Related docs for this phase group
 
-- [RAG Mechanics by Phase](RAG-Mechanics-by-Milestone)
+- [RAG Mechanics by Phase](RAG-Mechanics-by-Phase)
 - [Secrets and Configuration](Secrets-and-Configuration)
 - [OpenAI Setup and API Basics](OpenAI-Setup-and-API-Basics)
 

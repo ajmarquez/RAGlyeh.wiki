@@ -90,9 +90,9 @@ Grounded AI quality is experienced through product behavior, not only backend me
 - The UI makes it obvious when the system is uncertain.
 - The demo is simple enough that you can explain it end-to-end.
 
-## Related docs for this milestone
+## Related docs for this phase group
 
-- [RAG Mechanics by Phase](RAG-Mechanics-by-Milestone)
+- [RAG Mechanics by Phase](RAG-Mechanics-by-Phase)
 
 ## Self-check at project end
 

@@ -5,7 +5,7 @@ Use this list in phase order. Do not try to read everything up front.
 ## Read once before Phase 1
 
 - [Expanded Learning Path](Expanded-Learning-Path)
-- [RAG Mechanics by Phase](RAG-Mechanics-by-Milestone)
+- [RAG Mechanics by Phase](RAG-Mechanics-by-Phase)
 - [Secrets and Configuration](Secrets-and-Configuration)
 
 ## Phases 1-2

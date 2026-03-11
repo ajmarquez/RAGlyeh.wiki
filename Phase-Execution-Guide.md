@@ -12,7 +12,7 @@ Use this guide to know which phase group you are in and which tutorial page shou
 6. Verify behavior locally.
 7. Mark it done.
 
-If blocked for more than 45-60 minutes, use that milestone's fallback and keep momentum.
+If blocked for more than 45-60 minutes, use that phase group's fallback and keep momentum.
 
 ---
 
@@ -27,7 +27,7 @@ If blocked for more than 45-60 minutes, use that milestone's fallback and keep m
 - `curl` or Bruno for local endpoint testing
 
 ### Foundational pages to read once
-- [RAG Mechanics by Phase](RAG-Mechanics-by-Milestone)
+- [RAG Mechanics by Phase](RAG-Mechanics-by-Phase)
 - [Secrets and Configuration](Secrets-and-Configuration)
 
 Read [OpenAI Setup and API Basics](OpenAI-Setup-and-API-Basics) before building `POST /ask`.
@@ -47,7 +47,7 @@ These are introduced later on purpose. Do not front-load them.
 
 ### Focus now
 Get a stable FastAPI baseline with reproducible setup.
-Main working doc: [Phases 1-2 Tutorial: FastAPI Foundations](Milestone-A-FastAPI-Foundations-Tutorial)
+Main working doc: [Phases 1-2 Tutorial: FastAPI Foundations](Phases-1-2-FastAPI-Foundations-Tutorial)
 
 ### You need before starting
 - Python installed
@@ -91,7 +91,7 @@ Keep only one endpoint and one dependency set working first.
 
 ### Focus now
 Make ingestion and story retrieval usable before database complexity.
-Main working doc: [Phases 3-4 Tutorial: First Usable API](Milestone-B-FastAPI-Tutorial)
+Main working doc: [Phases 3-4 Tutorial: First Usable API](Phases-3-4-First-Usable-API-Tutorial)
 
 ### You need before starting
 - Phases 1-2 complete
@@ -139,9 +139,9 @@ Stay in-memory. Do not add DB yet.
 
 ### Focus now
 Ship first grounded `POST /ask` with citations and refusal behavior.
-Main working doc: [Phases 5-7 Tutorial: Retrieval MVP](Milestone-C-Retrieval-MVP-Tutorial)
+Main working doc: [Phases 5-7 Tutorial: Retrieval MVP](Phases-5-7-Retrieval-MVP-Tutorial)
 
-### Why this milestone is a bigger jump
+### Why this phase group is a bigger jump
 This phase group combines:
 - chunking
 - retrieval
@@ -201,7 +201,7 @@ Use fixed-size chunks first; tune later.
 
 ### Focus now
 Move from in-memory retrieval to persistent storage and vector search.
-Main working doc: [Phases 8-9 Tutorial: Persistence and Vector Search](Milestone-D-Hybrid-Retrieval-and-Reranking-Tutorial)
+Main working doc: [Phases 8-9 Tutorial: Persistence and Vector Search](Phases-8-9-Persistence-and-Vector-Search-Tutorial)
 
 ### You need before starting
 - Phases 5-7 complete
@@ -243,7 +243,7 @@ Keep the schema simple. Persist only stories and chunks first, then add embeddin
 
 ### Focus now
 Measure quality and system behavior with evidence.
-Main working doc: [Phases 10-11 Tutorial: Evaluation and Tracing](Milestone-E-Evaluation-and-Observability-Tutorial)
+Main working doc: [Phases 10-11 Tutorial: Evaluation and Tracing](Phases-10-11-Evaluation-and-Tracing-Tutorial)
 
 ### You need before starting
 - Phases 8-9 complete
@@ -286,7 +286,7 @@ Start with 8-12 eval questions and expand later.
 
 ### Focus now
 Make the system trustworthy when retrieval is weak or questions are ambiguous.
-Main working doc: [Phase 12 Tutorial: Demo and Product Behavior](Milestone-F-Product-Behavior-and-Demo-Tutorial)
+Main working doc: [Phase 12 Tutorial: Demo and Product Behavior](Phase-12-Demo-and-Product-Behavior-Tutorial)
 
 ### You need before starting
 - Phases 10-11 complete
