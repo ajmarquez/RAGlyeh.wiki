@@ -2,6 +2,11 @@
 
 Goal: ship the first grounded answer flow with citations and refusal behavior.
 
+This tutorial covers:
+- Phase 4: Retrieval without any LLM
+- Phase 5: Secrets and hosted model setup
+- Phase 6: First grounded answer
+
 ## You need before starting
 
 - Milestone B complete

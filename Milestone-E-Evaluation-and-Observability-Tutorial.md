@@ -2,6 +2,10 @@
 
 Goal: make quality and latency measurable so you can improve systematically.
 
+This tutorial covers:
+- Phase 9: Evaluation
+- Phase 10: Traces and observability
+
 ## You need before starting
 
 - Milestone D complete

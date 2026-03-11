@@ -2,6 +2,10 @@
 
 Goal: build a reliable local baseline so every later milestone is easier.
 
+This tutorial covers:
+- Phase 0: Python and environment basics
+- Phase 1: FastAPI startup basics
+
 ## You need before starting
 
 - Python installed

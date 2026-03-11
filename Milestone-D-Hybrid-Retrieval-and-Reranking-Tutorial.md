@@ -2,6 +2,10 @@
 
 Goal: move from an in-memory prototype to persistent storage and semantic retrieval.
 
+This tutorial covers:
+- Phase 7: Persistence
+- Phase 8: Embeddings and vector search
+
 ## You need before starting
 
 - Milestone C complete

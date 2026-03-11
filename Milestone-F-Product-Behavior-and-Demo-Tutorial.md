@@ -2,6 +2,9 @@
 
 Goal: make system behavior understandable and trustworthy for users.
 
+This tutorial covers:
+- Phase 11: Demo and product behavior
+
 ## You need before starting
 
 - Milestone E complete

@@ -36,6 +36,8 @@ This wiki is your learning guide for building RAGlyeh as a beginner-friendly Lov
 - Stay inside one milestone tutorial page while working.
 - Only leave that page when it points you to a setup or concept reference.
 - Treat the tutorial page as the source of truth for what to do next.
+- Use the numbered phases as the smoother learning order.
+- Use the lettered milestones as the larger project groupings.
 
 ## Working rule
 

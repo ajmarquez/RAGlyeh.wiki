@@ -2,6 +2,10 @@
 
 Goal: build a clean in-memory story API before introducing database complexity.
 
+This tutorial covers:
+- Phase 2: Request and response thinking
+- Phase 3: Ingestion and local data handling
+
 ## You need before starting
 
 - Milestone A complete
