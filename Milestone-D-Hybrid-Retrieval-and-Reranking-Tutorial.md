@@ -1,14 +1,14 @@
-# Milestone D Tutorial (Persistence + Vector Retrieval)
+# Phases 8-9 Tutorial (Persistence + Vector Retrieval)
 
 Goal: move from an in-memory prototype to persistent storage and semantic retrieval.
 
 This tutorial covers:
-- Phase 7: Persistence
-- Phase 8: Embeddings and vector search
+- Phase 8: Persistence
+- Phase 9: Embeddings and vector search
 
 ## You need before starting
 
-- Milestone C complete
+- Phases 5-7 complete
 - Docker installed
 - a working local Postgres setup through Docker Compose
 - an embeddings source, hosted or local
@@ -128,11 +128,11 @@ This milestone teaches the transition from a learning prototype to a more realis
 
 ## Related docs for this milestone
 
-- [RAG Mechanics by Milestone](RAG-Mechanics-by-Milestone)
+- [RAG Mechanics by Phase](RAG-Mechanics-by-Milestone)
 - [Secrets and Configuration](Secrets-and-Configuration)
 - [OpenAI Setup and API Basics](OpenAI-Setup-and-API-Basics)
 
-## Self-check before Milestone E
+## Self-check before Phase 10
 
 - Can you explain the difference between persistence and retrieval?
 - Can you explain the difference between generation models and embedding models?

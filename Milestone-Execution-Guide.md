@@ -1,11 +1,11 @@
-# Milestone Execution Guide
+# Phase Execution Guide
 
-Use this guide to know which milestone you are in and which tutorial page should be your main working document.
+Use this guide to know which phase group you are in and which tutorial page should be your main working document.
 
 ## Session loop (use every time)
 
-1. Pick your current milestone.
-2. Open that milestone's tutorial page.
+1. Pick your current phase group.
+2. Open that phase group's tutorial page.
 3. Use the tutorial page as your main working document.
 4. Only open extra docs when the tutorial tells you to.
 5. Implement one small vertical slice.
@@ -27,7 +27,7 @@ If blocked for more than 45-60 minutes, use that milestone's fallback and keep m
 - `curl` or Bruno for local endpoint testing
 
 ### Foundational pages to read once
-- [RAG Mechanics by Milestone](RAG-Mechanics-by-Milestone)
+- [RAG Mechanics by Phase](RAG-Mechanics-by-Milestone)
 - [Secrets and Configuration](Secrets-and-Configuration)
 
 Read [OpenAI Setup and API Basics](OpenAI-Setup-and-API-Basics) before building `POST /ask`.
@@ -43,11 +43,11 @@ These are introduced later on purpose. Do not front-load them.
 
 ---
 
-## Milestone A - Foundations
+## Phases 1-2 - Foundations
 
 ### Focus now
 Get a stable FastAPI baseline with reproducible setup.
-Main working doc: [Milestone A Tutorial](Milestone-A-FastAPI-Foundations-Tutorial)
+Main working doc: [Phases 1-2 Tutorial: FastAPI Foundations](Milestone-A-FastAPI-Foundations-Tutorial)
 
 ### You need before starting
 - Python installed
@@ -87,14 +87,14 @@ Keep only one endpoint and one dependency set working first.
 
 ---
 
-## Milestone B - First Usable API
+## Phases 3-4 - First Usable API
 
 ### Focus now
 Make ingestion and story retrieval usable before database complexity.
-Main working doc: [Milestone B FastAPI Tutorial](Milestone-B-FastAPI-Tutorial)
+Main working doc: [Phases 3-4 Tutorial: First Usable API](Milestone-B-FastAPI-Tutorial)
 
 ### You need before starting
-- Milestone A complete
+- Phases 1-2 complete
 - one or two local `.txt` files or pasted text samples
 - in-memory storage only
 
@@ -135,14 +135,14 @@ Stay in-memory. Do not add DB yet.
 
 ---
 
-## Milestone C - Retrieval MVP (Grounded)
+## Phases 5-7 - Retrieval MVP
 
 ### Focus now
 Ship first grounded `POST /ask` with citations and refusal behavior.
-Main working doc: [Milestone C Tutorial](Milestone-C-Retrieval-MVP-Tutorial)
+Main working doc: [Phases 5-7 Tutorial: Retrieval MVP](Milestone-C-Retrieval-MVP-Tutorial)
 
 ### Why this milestone is a bigger jump
-Milestone C combines:
+This phase group combines:
 - chunking
 - retrieval
 - model integration
@@ -151,7 +151,7 @@ Milestone C combines:
 That is a real step up from CRUD. The right way to handle it is to build it in smaller slices, not to rush all parts at once.
 
 ### You need before starting
-- Milestone B complete
+- Phases 3-4 complete
 - at least one real story already ingested
 - enough text to produce multiple chunks
 - a decision about your first LLM provider
@@ -197,14 +197,14 @@ Use fixed-size chunks first; tune later.
 
 ---
 
-## Milestone D - Persistence + Hybrid Retrieval + Reranking
+## Phases 8-9 - Persistence + Vector Search
 
 ### Focus now
 Move from in-memory retrieval to persistent storage and vector search.
-Main working doc: [Milestone D Tutorial](Milestone-D-Hybrid-Retrieval-and-Reranking-Tutorial)
+Main working doc: [Phases 8-9 Tutorial: Persistence and Vector Search](Milestone-D-Hybrid-Retrieval-and-Reranking-Tutorial)
 
 ### You need before starting
-- Milestone C complete
+- Phases 5-7 complete
 - Docker installed
 - an embeddings source, hosted or local
 
@@ -239,14 +239,14 @@ Keep the schema simple. Persist only stories and chunks first, then add embeddin
 
 ---
 
-## Milestone E - Evaluation + Observability
+## Phases 10-11 - Evaluation + Tracing
 
 ### Focus now
 Measure quality and system behavior with evidence.
-Main working doc: [Milestone E Tutorial](Milestone-E-Evaluation-and-Observability-Tutorial)
+Main working doc: [Phases 10-11 Tutorial: Evaluation and Tracing](Milestone-E-Evaluation-and-Observability-Tutorial)
 
 ### You need before starting
-- Milestone D complete
+- Phases 8-9 complete
 - a small stable question set
 - the ability to run scripts locally
 
@@ -282,14 +282,14 @@ Start with 8-12 eval questions and expand later.
 
 ---
 
-## Milestone F - Product Behavior + Demo Polish
+## Phase 12 - Demo + Product Behavior
 
 ### Focus now
 Make the system trustworthy when retrieval is weak or questions are ambiguous.
-Main working doc: [Milestone F Tutorial](Milestone-F-Product-Behavior-and-Demo-Tutorial)
+Main working doc: [Phase 12 Tutorial: Demo and Product Behavior](Milestone-F-Product-Behavior-and-Demo-Tutorial)
 
 ### You need before starting
-- Milestone E complete
+- Phases 10-11 complete
 - one UI choice: Gradio or Streamlit
 
 ### Concepts first

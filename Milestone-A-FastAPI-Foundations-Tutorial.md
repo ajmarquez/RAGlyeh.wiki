@@ -1,10 +1,10 @@
-# Milestone A Tutorial (FastAPI Foundations)
+# Phases 1-2 Tutorial (FastAPI Foundations)
 
 Goal: build a reliable local baseline so every later milestone is easier.
 
 This tutorial covers:
-- Phase 0: Python and environment basics
-- Phase 1: FastAPI startup basics
+- Phase 1: Python and environment basics
+- Phase 2: FastAPI startup basics
 
 ## You need before starting
 
@@ -102,7 +102,7 @@ RAGlyeh/
 
 ## Why this matters
 
-If setup is unstable now, every later bug will be harder to diagnose. Milestone A removes environment noise.
+If setup is unstable now, every later bug will be harder to diagnose. These first phases remove environment noise.
 
 ## Common mistakes
 
@@ -125,7 +125,7 @@ Expected response:
 {"status":"ok"}
 ```
 
-## Self-check before Milestone B
+## Self-check before Phase 3
 
 - Can you recreate the setup from scratch in a clean shell?
 - Does `/health` always return expected JSON?

@@ -1,13 +1,13 @@
-# Milestone F Tutorial (Product Behavior + Demo)
+# Phase 12 Tutorial (Product Behavior + Demo)
 
 Goal: make system behavior understandable and trustworthy for users.
 
 This tutorial covers:
-- Phase 11: Demo and product behavior
+- Phase 12: Demo and product behavior
 
 ## You need before starting
 
-- Milestone E complete
+- Phases 10-11 complete
 - one UI tool choice
 - a stable enough backend to demo
 
@@ -92,7 +92,7 @@ Grounded AI quality is experienced through product behavior, not only backend me
 
 ## Related docs for this milestone
 
-- [RAG Mechanics by Milestone](RAG-Mechanics-by-Milestone)
+- [RAG Mechanics by Phase](RAG-Mechanics-by-Milestone)
 
 ## Self-check at project end
 

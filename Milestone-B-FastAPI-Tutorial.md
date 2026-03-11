@@ -1,14 +1,14 @@
-# Milestone B Tutorial (First Usable API)
+# Phases 3-4 Tutorial (First Usable API)
 
 Goal: build a clean in-memory story API before introducing database complexity.
 
 This tutorial covers:
-- Phase 2: Request and response thinking
-- Phase 3: Ingestion and local data handling
+- Phase 3: Request and response thinking
+- Phase 4: Ingestion and local data handling
 
 ## You need before starting
 
-- Milestone A complete
+- Phases 1-2 complete
 - a running FastAPI app
 - one or two sample text snippets or `.txt` files
 
@@ -187,7 +187,7 @@ curl http://127.0.0.1:8000/stories/YOUR_STORY_ID
 - Pydantic models currently live in `app/models/story.py`
 - `app/main.py` should stay focused on app setup and router wiring
 
-## Self-check before Milestone C
+## Self-check before Phase 5
 
 - Can you ingest and retrieve a story end-to-end?
 - Are errors clear and intentional?

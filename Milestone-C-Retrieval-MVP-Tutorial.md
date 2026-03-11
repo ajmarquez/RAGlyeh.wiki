@@ -1,15 +1,15 @@
-# Milestone C Tutorial (Retrieval MVP)
+# Phases 5-7 Tutorial (Retrieval MVP)
 
 Goal: ship the first grounded answer flow with citations and refusal behavior.
 
 This tutorial covers:
-- Phase 4: Retrieval without any LLM
-- Phase 5: Secrets and hosted model setup
-- Phase 6: First grounded answer
+- Phase 5: Retrieval without any LLM
+- Phase 6: Secrets and hosted model setup
+- Phase 7: First grounded answer
 
 ## You need before starting
 
-- Milestone B complete
+- Phases 3-4 complete
 - at least one ingested story
 - enough text to produce several chunks
 - a decision about your first LLM provider
@@ -99,7 +99,7 @@ Only after the first answer path works:
 - consider overlap tuning
 - improve lexical scoring
 
-Do not add vectors yet. That is Milestone D.
+Do not add vectors yet. That belongs to Phases 8-9.
 
 ## Verification targets
 
@@ -142,7 +142,7 @@ If using Ollama:
 - one local model pulled
 - base URL configured in your app
 
-## Self-check before Milestone D
+## Self-check before Phase 8
 
 - Can you inspect exactly which chunks supported an answer?
 - Do unsupported queries refuse appropriately?

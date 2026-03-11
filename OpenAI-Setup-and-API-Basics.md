@@ -1,17 +1,16 @@
 # OpenAI Setup and API Basics
 
-This page explains what you actually need in order to use OpenAI for Milestone C and later milestones.
+This page explains what you actually need in order to use OpenAI for Phases 6-9 and later parts of the project.
 
 ## When OpenAI enters the project
 
 OpenAI is not needed for:
-- Milestone A
-- Milestone B
-- `POST /search` in Milestone C
+- Phases 1-4
+- `POST /search` in Phase 5
 
 OpenAI is needed when:
-- you build `POST /ask` with a hosted model
-- you later add hosted embeddings in Milestone D
+- you build `POST /ask` with a hosted model in Phase 7
+- you later add hosted embeddings in Phases 8-9
 
 ## What you need
 
@@ -33,11 +32,11 @@ Why:
 
 ## What the OpenAI API actually does here
 
-For Milestone C:
+For Phases 6-7:
 - you send the question plus retrieved chunks
 - OpenAI returns a text answer
 
-For Milestone D:
+For Phases 8-9:
 - you send chunk text
 - OpenAI returns embeddings for vector search
 
@@ -69,7 +68,7 @@ Do not confuse them.
 
 A prompt is the instruction and context you send to the model.
 
-For Milestone C, your prompt should make the rules explicit:
+For Phase 7, your prompt should make the rules explicit:
 - answer only from the provided context
 - if the context is insufficient, say so
 - do not invent support
@@ -125,7 +124,7 @@ What to check first:
 - Do not add embeddings before `POST /ask` works with keyword retrieval.
 - Do not hide model failures behind generic "something went wrong" behavior while you are learning.
 
-## What success looks like in Milestone C
+## What success looks like in Phase 7
 
 You know your OpenAI setup is working when:
 - the app can read the API key from configuration

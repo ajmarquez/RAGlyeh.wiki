@@ -1,6 +1,6 @@
-# RAG Mechanics by Milestone
+# RAG Mechanics by Phase
 
-This page explains how the system changes from milestone to milestone.
+This page explains how the system changes from phase to phase.
 
 The goal is not just to finish tasks. The goal is to understand what the system is doing and why each new piece exists.
 
@@ -30,7 +30,7 @@ System flow:
 
 That is the core loop of the project.
 
-## Milestone A mechanics
+## Phases 1-2 mechanics
 
 At this stage, there is no real RAG system yet.
 
@@ -47,7 +47,7 @@ What you are learning:
 Why it matters:
 - every later bug is harder to diagnose if startup and environment are unstable
 
-## Milestone B mechanics
+## Phases 3-4 mechanics
 
 At this stage, you still do not have retrieval or generation.
 
@@ -65,7 +65,7 @@ Why it matters:
 - before a system can retrieve documents, it must first ingest them
 - before a system can answer from data, it needs a clean API contract for that data
 
-## Milestone C mechanics
+## Phases 5-7 mechanics
 
 This is the first real RAG milestone.
 
@@ -132,7 +132,7 @@ Good behavior:
 Bad behavior:
 - inventing details that are not in the retrieved chunks
 
-## Milestone D mechanics
+## Phases 8-9 mechanics
 
 Now the system stops being a toy in-memory prototype.
 
@@ -170,7 +170,7 @@ Why this matters:
 - keyword retrieval is good for exact names and phrases
 - vector retrieval is better for fuzzy thematic matches
 
-## Milestone E mechanics
+## Phases 10-11 mechanics
 
 At this stage you are not just building answers. You are building a system you can measure.
 
@@ -208,7 +208,7 @@ A useful trace can include:
 Why it matters:
 - when an answer is wrong, you need to know whether retrieval failed, context selection failed, or generation failed
 
-## Milestone F mechanics
+## Phase 12 mechanics
 
 Now the goal is not just backend correctness. It is user understanding.
 

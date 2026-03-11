@@ -1,14 +1,14 @@
-# Milestone E Tutorial (Evaluation + Observability)
+# Phases 10-11 Tutorial (Evaluation + Observability)
 
 Goal: make quality and latency measurable so you can improve systematically.
 
 This tutorial covers:
-- Phase 9: Evaluation
-- Phase 10: Traces and observability
+- Phase 10: Evaluation
+- Phase 11: Traces and observability
 
 ## You need before starting
 
-- Milestone D complete
+- Phases 8-9 complete
 - a stable enough pipeline to run repeatedly
 - a small question set you can curate manually
 
@@ -119,9 +119,9 @@ Without evals and observability, tuning is guesswork and regressions go unnotice
 
 ## Related docs for this milestone
 
-- [RAG Mechanics by Milestone](RAG-Mechanics-by-Milestone)
+- [RAG Mechanics by Phase](RAG-Mechanics-by-Milestone)
 
-## Self-check before Milestone F
+## Self-check before Phase 12
 
 - Can you identify exactly where a failed answer broke down?
 - Can you compare two versions with measurable evidence?

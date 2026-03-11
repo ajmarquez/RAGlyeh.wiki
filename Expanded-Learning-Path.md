@@ -6,7 +6,7 @@ It is more granular than the public roadmap because the goal here is learning, n
 
 ## Why this exists
 
-The original `A-F` structure is useful for project planning, but some of those steps are too large for a beginner.
+The older grouped structure was useful for project planning, but some of those steps were too large for a beginner.
 
 In particular:
 - going from CRUD API work to retrieval plus LLM integration is a big jump
@@ -16,7 +16,7 @@ So this page breaks the project into smaller learning phases.
 
 ## The expanded path
 
-### Phase 0: Python and environment basics
+### Phase 1: Python and environment basics
 
 Learn:
 - virtual environments
@@ -28,10 +28,7 @@ Build:
 - `.venv`
 - reproducible dependency install
 
-Maps to:
-- before Milestone A
-
-### Phase 1: FastAPI startup basics
+### Phase 2: FastAPI startup basics
 
 Learn:
 - what FastAPI is
@@ -42,10 +39,7 @@ Learn:
 Build:
 - `GET /health`
 
-Maps to:
-- Milestone A
-
-### Phase 2: Request/response thinking
+### Phase 3: Request/response thinking
 
 Learn:
 - JSON request bodies
@@ -58,10 +52,7 @@ Build:
 - `GET /stories`
 - `GET /stories/{id}`
 
-Maps to:
-- first half of Milestone B
-
-### Phase 3: Ingestion and local data handling
+### Phase 4: Ingestion and local data handling
 
 Learn:
 - how local text becomes application data
@@ -73,10 +64,7 @@ Build:
 - in-memory story store
 - clear validation behavior
 
-Maps to:
-- second half of Milestone B
-
-### Phase 4: Retrieval without any LLM
+### Phase 5: Retrieval without any LLM
 
 Learn:
 - chunking
@@ -89,10 +77,7 @@ Build:
 - chunking function
 - `POST /search`
 
-Maps to:
-- first half of Milestone C
-
-### Phase 5: Secrets and hosted model setup
+### Phase 6: Secrets and hosted model setup
 
 Learn:
 - `.env`
@@ -104,10 +89,7 @@ Build:
 - local secret handling
 - OpenAI or another provider config
 
-Maps to:
-- middle of Milestone C
-
-### Phase 6: First grounded answer
+### Phase 7: First grounded answer
 
 Learn:
 - prompt construction
@@ -120,10 +102,7 @@ Build:
 - strict context-based prompting
 - "I don't know" behavior
 
-Maps to:
-- second half of Milestone C
-
-### Phase 7: Persistence
+### Phase 8: Persistence
 
 Learn:
 - why in-memory data disappears
@@ -135,10 +114,7 @@ Build:
 - Postgres integration
 - stories/chunks stored in DB
 
-Maps to:
-- first half of Milestone D
-
-### Phase 8: Embeddings and vector search
+### Phase 9: Embeddings and vector search
 
 Learn:
 - embeddings
@@ -150,10 +126,7 @@ Build:
 - embedding ingestion script
 - vector retrieval
 
-Maps to:
-- second half of Milestone D
-
-### Phase 9: Evaluation
+### Phase 10: Evaluation
 
 Learn:
 - eval datasets
@@ -166,10 +139,7 @@ Build:
 - retrieval eval
 - full answer eval
 
-Maps to:
-- first half of Milestone E
-
-### Phase 10: Traces and observability
+### Phase 11: Traces and observability
 
 Learn:
 - request IDs
@@ -180,10 +150,7 @@ Build:
 - trace storage
 - trace inspection
 
-Maps to:
-- second half of Milestone E
-
-### Phase 11: Demo and product behavior
+### Phase 12: Demo and product behavior
 
 Learn:
 - uncertainty UX
@@ -196,39 +163,27 @@ Build:
 - README polish
 - reuse guide for other document sets
 
-Maps to:
-- Milestone F
-
 ## Recommended order if learning is the priority
 
 Use this order:
-1. Phase 0
-2. Phase 1
-3. Phase 2
-4. Phase 3
-5. Phase 4
-6. Phase 5
-7. Phase 6
-8. Phase 7
-9. Phase 8
-10. Phase 9
-11. Phase 10
-12. Phase 11
+1. Phase 1
+2. Phase 2
+3. Phase 3
+4. Phase 4
+5. Phase 5
+6. Phase 6
+7. Phase 7
+8. Phase 8
+9. Phase 9
+10. Phase 10
+11. Phase 11
+12. Phase 12
 
-## Recommended order if shipping the project is the priority
+## Phase groupings used by the tutorial pages
 
-Use the original milestone groups:
-- A
-- B
-- C
-- D
-- E
-- F
-
-## Best interpretation for this wiki
-
-Use:
-- the expanded phases to learn
-- the `A-F` milestones to track the project
-
-That combination gives you smoother learning without losing the higher-level structure.
+- Phases 1-2: FastAPI Foundations
+- Phases 3-4: First Usable API
+- Phases 5-7: Retrieval MVP
+- Phases 8-9: Persistence and Vector Search
+- Phases 10-11: Evaluation and Tracing
+- Phase 12: Demo and Product Behavior

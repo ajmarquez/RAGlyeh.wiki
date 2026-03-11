@@ -109,9 +109,9 @@ Avoid:
 - silently falling back to broken defaults
 - mixing secret loading with business logic
 
-## Secret handling during Milestone C
+## Secret handling during Phases 6-7
 
-At Milestone C:
+At Phases 6-7:
 - `POST /search` does not need secrets
 - `POST /ask` does need model configuration if using a hosted LLM
 
