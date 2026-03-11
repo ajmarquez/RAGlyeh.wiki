@@ -8,6 +8,15 @@ Goal: make system behavior understandable and trustworthy for users.
 - one UI tool choice
 - a stable enough backend to demo
 
+## Required libraries, tools, or services
+
+- one UI option:
+  - Gradio
+  - Streamlit
+
+Optional:
+- provider switching if you want to compare hosted and local flows later
+
 ## Concepts first
 
 ### Why the demo matters
@@ -47,6 +56,20 @@ Two systems with the same backend quality can feel very different depending on:
 5. Ensure refusal behavior is user-friendly and informative.
 6. Polish README quickstart and architecture notes.
 
+## Suggested implementation path
+
+### Step F0: One simple happy path
+Get one question-answer-citation interaction working in the UI.
+
+### Step F1: Make support inspectable
+Ensure users can understand what the answer is based on.
+
+### Step F2: Make uncertainty visible
+Do not hide weak retrieval or refusal behavior.
+
+### Step F3: Improve reuse
+Explain how the same project can work for another document set.
+
 ## Why this matters
 
 Grounded AI quality is experienced through product behavior, not only backend metrics.
@@ -63,6 +86,10 @@ Grounded AI quality is experienced through product behavior, not only backend me
 - A user can ask a question and see support quickly.
 - The UI makes it obvious when the system is uncertain.
 - The demo is simple enough that you can explain it end-to-end.
+
+## Related docs for this milestone
+
+- [RAG Mechanics by Milestone](RAG-Mechanics-by-Milestone)
 
 ## Self-check at project end
 

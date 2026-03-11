@@ -8,6 +8,14 @@ Goal: make quality and latency measurable so you can improve systematically.
 - a stable enough pipeline to run repeatedly
 - a small question set you can curate manually
 
+## Required libraries, tools, or services
+
+- local scripts or commands to run repeated checks
+- a place to store eval outputs
+- a place to store traces
+
+No external SaaS is required for the first version.
+
 ## Concepts first
 
 ### What is an eval?
@@ -71,6 +79,23 @@ That makes debugging possible.
    - refusal rate
 7. Add simple trace inspection view.
 
+## Suggested implementation path
+
+### Step E0: Tiny eval set first
+Start with a small question set, not a perfect one.
+
+### Step E1: Retrieval-only measurement
+Measure retrieval before judging answer quality.
+
+### Step E2: Full answer checks
+After retrieval metrics exist, add answer and citation checks.
+
+### Step E3: Baseline storage
+Save one baseline report before tuning anything.
+
+### Step E4: Trace the request path
+Store enough information to reconstruct why one answer happened.
+
 ## Why this matters
 
 Without evals and observability, tuning is guesswork and regressions go unnoticed.
@@ -87,6 +112,10 @@ Without evals and observability, tuning is guesswork and regressions go unnotice
 - You can run one command and get an eval report.
 - You can inspect one trace and understand what happened.
 - You can compare two runs in a concrete way.
+
+## Related docs for this milestone
+
+- [RAG Mechanics by Milestone](RAG-Mechanics-by-Milestone)
 
 ## Self-check before Milestone F
 

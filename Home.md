@@ -1,49 +1,42 @@
 # RAGlyeh Wiki
 
-This wiki is your step-by-step execution guide for building RAGlyeh as a beginner-friendly Lovecraft RAG project.
+This wiki is your learning guide for building RAGlyeh as a beginner-friendly Lovecraft RAG project.
 
 ## Start here
 
-1. Open [Expanded Learning Path](Expanded-Learning-Path) to understand the smoothest teaching sequence.
-2. Open [Milestone Execution Guide](Milestone-Execution-Guide) to see the project-level milestone you are currently in.
-3. Read the "Concepts first" and "You need before starting" sections for that milestone.
-4. Execute the first unchecked next action.
-5. Verify the behavior locally before moving on.
-6. Do not move to the next milestone until the "Done when" gate is met.
+1. Read [Expanded Learning Path](Expanded-Learning-Path) once to understand the full learning sequence.
+2. Read [RAG Mechanics by Milestone](RAG-Mechanics-by-Milestone) once to understand how the system evolves.
+3. Open the tutorial page for the milestone or phase you are currently working on.
+4. Use that tutorial page as the main working document while coding.
+5. Use the setup/reference pages only when a milestone says you need them.
 
-## Pages
+## Primary working docs
 
-- [Milestone Execution Guide](Milestone-Execution-Guide)
-- [Expanded Learning Path](Expanded-Learning-Path)
-- [RAG Mechanics by Milestone](RAG-Mechanics-by-Milestone)
-- [Secrets and Configuration](Secrets-and-Configuration)
-- [OpenAI Setup and API Basics](OpenAI-Setup-and-API-Basics)
 - [Milestone A Tutorial](Milestone-A-FastAPI-Foundations-Tutorial)
 - [Milestone B FastAPI Tutorial](Milestone-B-FastAPI-Tutorial)
 - [Milestone C Tutorial](Milestone-C-Retrieval-MVP-Tutorial)
 - [Milestone D Tutorial](Milestone-D-Hybrid-Retrieval-and-Reranking-Tutorial)
 - [Milestone E Tutorial](Milestone-E-Evaluation-and-Observability-Tutorial)
 - [Milestone F Tutorial](Milestone-F-Product-Behavior-and-Demo-Tutorial)
+
+## Orientation docs
+
+- [Expanded Learning Path](Expanded-Learning-Path)
+- [Milestone Execution Guide](Milestone-Execution-Guide)
+- [RAG Mechanics by Milestone](RAG-Mechanics-by-Milestone)
+
+## Setup and reference docs
+
+- [Secrets and Configuration](Secrets-and-Configuration)
+- [OpenAI Setup and API Basics](OpenAI-Setup-and-API-Basics)
 - [Reading List by Milestone](Reading-List-by-Milestone)
+
+## How to use the wiki while coding
+
+- Stay inside one milestone tutorial page while working.
+- Only leave that page when it points you to a setup or concept reference.
+- Treat the tutorial page as the source of truth for what to do next.
 
 ## Working rule
 
 Depth over tool sprawl. Finish one milestone cleanly before adding new tooling.
-
-## What this wiki should do for you
-
-- Explain what each milestone is actually teaching.
-- Tell you which tools, accounts, and files you need before you start.
-- Keep the early milestones simple so progress is visible quickly.
-- Make later milestones slower on purpose, because persistence, embeddings, evals, and traces are more complex.
-- Teach enough Python, FastAPI, RAG, and AI mechanics that you understand why you are building each piece.
-
-## How the milestones are structured
-
-The project still uses the main milestones `A-F` for tracking.
-
-The wiki also uses smaller internal phases and step numbers such as:
-- `B0`, `B1`, `B2`
-- `C0`, `C1`, `C2`
-
-That is deliberate. It gives you a smoother learning path than the project-level view.

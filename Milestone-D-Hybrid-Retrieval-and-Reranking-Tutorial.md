@@ -9,6 +9,17 @@ Goal: move from an in-memory prototype to persistent storage and semantic retrie
 - a working local Postgres setup through Docker Compose
 - an embeddings source, hosted or local
 
+## Required libraries, tools, or services
+
+- Docker Compose
+- Postgres
+- pgvector
+- one embeddings provider or local embedding runtime
+
+If you use a hosted embeddings API, also review:
+- [Secrets and Configuration](Secrets-and-Configuration)
+- [OpenAI Setup and API Basics](OpenAI-Setup-and-API-Basics)
+
 ## Concepts first
 
 ### What is persistence?
@@ -87,6 +98,13 @@ Generate embeddings in a script, not inside the request path.
 ### Step D4: Vector retrieval
 Only after embeddings are stored should the API begin using vector similarity.
 
+### Step D5: Comparison
+Compare the same questions using:
+- keyword retrieval
+- vector retrieval
+
+That is how you learn what changed.
+
 ## Why this matters
 
 This milestone teaches the transition from a learning prototype to a more realistic retrieval architecture.
@@ -103,6 +121,12 @@ This milestone teaches the transition from a learning prototype to a more realis
 - Embeddings can be generated for stored chunks.
 - Vector retrieval returns useful results for at least some semantic questions.
 - You can compare keyword and vector retrieval on the same examples.
+
+## Related docs for this milestone
+
+- [RAG Mechanics by Milestone](RAG-Mechanics-by-Milestone)
+- [Secrets and Configuration](Secrets-and-Configuration)
+- [OpenAI Setup and API Basics](OpenAI-Setup-and-API-Basics)
 
 ## Self-check before Milestone E
 

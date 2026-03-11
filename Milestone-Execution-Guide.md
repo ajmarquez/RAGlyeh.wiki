@@ -1,13 +1,13 @@
 # Milestone Execution Guide
 
-Use this guide every work session to know exactly what to focus on next.
+Use this guide to know which milestone you are in and which tutorial page should be your main working document.
 
 ## Session loop (use every time)
 
 1. Pick your current milestone.
-2. Read "You need before starting" and "Concepts first".
-3. Take the first unfinished action.
-4. Read only the "Read now" links for that action.
+2. Open that milestone's tutorial page.
+3. Use the tutorial page as your main working document.
+4. Only open extra docs when the tutorial tells you to.
 5. Implement one small vertical slice.
 6. Verify behavior locally.
 7. Mark it done.
@@ -47,7 +47,7 @@ These are introduced later on purpose. Do not front-load them.
 
 ### Focus now
 Get a stable FastAPI baseline with reproducible setup.
-First-time walkthrough: [Milestone A Tutorial](Milestone-A-FastAPI-Foundations-Tutorial)
+Main working doc: [Milestone A Tutorial](Milestone-A-FastAPI-Foundations-Tutorial)
 
 ### You need before starting
 - Python installed
@@ -91,7 +91,7 @@ Keep only one endpoint and one dependency set working first.
 
 ### Focus now
 Make ingestion and story retrieval usable before database complexity.
-If this is your first FastAPI project, follow: [Milestone B FastAPI Tutorial](Milestone-B-FastAPI-Tutorial)
+Main working doc: [Milestone B FastAPI Tutorial](Milestone-B-FastAPI-Tutorial)
 
 ### You need before starting
 - Milestone A complete
@@ -139,7 +139,7 @@ Stay in-memory. Do not add DB yet.
 
 ### Focus now
 Ship first grounded `POST /ask` with citations and refusal behavior.
-First-time walkthrough: [Milestone C Tutorial](Milestone-C-Retrieval-MVP-Tutorial)
+Main working doc: [Milestone C Tutorial](Milestone-C-Retrieval-MVP-Tutorial)
 
 ### Why this milestone is a bigger jump
 Milestone C combines:
@@ -201,7 +201,7 @@ Use fixed-size chunks first; tune later.
 
 ### Focus now
 Move from in-memory retrieval to persistent storage and vector search.
-First-time walkthrough: [Milestone D Tutorial](Milestone-D-Hybrid-Retrieval-and-Reranking-Tutorial)
+Main working doc: [Milestone D Tutorial](Milestone-D-Hybrid-Retrieval-and-Reranking-Tutorial)
 
 ### You need before starting
 - Milestone C complete
@@ -243,7 +243,7 @@ Keep the schema simple. Persist only stories and chunks first, then add embeddin
 
 ### Focus now
 Measure quality and system behavior with evidence.
-First-time walkthrough: [Milestone E Tutorial](Milestone-E-Evaluation-and-Observability-Tutorial)
+Main working doc: [Milestone E Tutorial](Milestone-E-Evaluation-and-Observability-Tutorial)
 
 ### You need before starting
 - Milestone D complete
@@ -286,7 +286,7 @@ Start with 8-12 eval questions and expand later.
 
 ### Focus now
 Make the system trustworthy when retrieval is weak or questions are ambiguous.
-First-time walkthrough: [Milestone F Tutorial](Milestone-F-Product-Behavior-and-Demo-Tutorial)
+Main working doc: [Milestone F Tutorial](Milestone-F-Product-Behavior-and-Demo-Tutorial)
 
 ### You need before starting
 - Milestone E complete
