@@ -67,7 +67,7 @@ Why it matters:
 
 ## Phases 5-7 mechanics
 
-This is the first real RAG milestone.
+This is the first real RAG phase.
 
 ### New moving parts
 
@@ -224,7 +224,7 @@ Why it matters:
 
 ## End-to-end system view
 
-By the later milestones, the request path looks like this:
+By the later phases, the request path looks like this:
 
 1. user sends a question
 2. API receives it

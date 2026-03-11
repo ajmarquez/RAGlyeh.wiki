@@ -2,17 +2,18 @@
 
 This page is the teaching-first version of the project plan.
 
-It is more granular than the public roadmap because the goal here is learning, not just milestone tracking.
+It is more granular than the public roadmap because the goal here is learning, not just roadmap tracking.
 
 ## Why this exists
 
-The older grouped structure was useful for project planning, but some of those steps were too large for a beginner.
+The public roadmap is useful for pacing, but the actual learning work is smoother when you break the project into smaller phases.
 
-In particular:
-- going from CRUD API work to retrieval plus LLM integration is a big jump
-- adding persistence, embeddings, and vector search is another big jump
+The steep transitions are real:
+- going from a basic CRUD API to retrieval is a jump
+- going from retrieval to model integration is another jump
+- going from in-memory data to Postgres plus vectors is another jump
 
-So this page breaks the project into smaller learning phases.
+So this wiki uses 12 numbered phases and gives each phase its own working page.
 
 ## The expanded path
 
@@ -20,57 +21,61 @@ So this page breaks the project into smaller learning phases.
 
 Learn:
 - virtual environments
-- installing packages
-- how to run Python code locally
-- what `requirements.txt` is for
+- package installation
+- reproducible dependencies
+- basic project layout
 
 Build:
 - `.venv`
-- reproducible dependency install
+- `requirements.txt`
+- `.gitignore`
+- root folders for `app/`, `data/`, and `scripts/`
 
 ### Phase 2: FastAPI startup basics
 
 Learn:
 - what FastAPI is
 - what Uvicorn is
-- what a route is
 - what `app.main:app` means
+- what a route is
 
 Build:
 - `GET /health`
+- local server startup with reload
+- first check through `curl` or `/docs`
 
-### Phase 3: Request/response thinking
+### Phase 3: Request and response thinking
 
 Learn:
-- JSON request bodies
-- path parameters
-- status codes
-- Pydantic schemas as DTOs
+- request DTOs versus response DTOs
+- FastAPI validation via type hints and Pydantic
+- when to use `200`, `201`, and `422`
 
 Build:
+- story schemas
+- in-memory store
 - `POST /stories`
 - `GET /stories`
-- `GET /stories/{id}`
 
 ### Phase 4: Ingestion and local data handling
 
 Learn:
-- how local text becomes application data
-- why in-memory storage is okay at first
-- why persistence can wait
+- how local text files become application data
+- when to use `400` versus `404`
+- why in-memory storage is still acceptable here
 
 Build:
-- story ingestion flow
-- in-memory story store
-- clear validation behavior
+- local file ingestion
+- `GET /stories/{id}`
+- explicit validation and error handling
 
-### Phase 5: Retrieval without any LLM
+### Phase 5: Retrieval without an LLM
 
 Learn:
 - chunking
-- chunk IDs
-- keyword retrieval
-- why retrieval should be debugged separately
+- stable chunk IDs
+- lexical retrieval
+- why retrieval should be debugged before generation
 
 Build:
 - chunk structure
@@ -81,91 +86,98 @@ Build:
 
 Learn:
 - `.env`
-- API keys
-- why secrets must not be hardcoded
-- generation model versus embedding model
+- API key handling
+- model configuration
+- generation models versus embedding models
 
 Build:
-- local secret handling
-- OpenAI or another provider config
+- local configuration layer
+- OpenAI or alternative provider setup
+- isolated model connectivity test
 
 ### Phase 7: First grounded answer
 
 Learn:
 - prompt construction
 - grounding
+- citations
 - refusal behavior
-- answer plus citations
 
 Build:
 - `POST /ask`
-- strict context-based prompting
-- "I don't know" behavior
+- answer plus citations
+- explicit “I don’t know” behavior
 
 ### Phase 8: Persistence
 
 Learn:
 - why in-memory data disappears
 - what Postgres gives you
-- why storage should come before vector retrieval
+- repository boundaries
+- why persistence should come before vector retrieval
 
 Build:
-- Docker Compose
-- Postgres integration
-- stories/chunks stored in DB
+- Docker Compose for Postgres
+- stories and chunks in the database
+- retrieval backed by persistent data
 
 ### Phase 9: Embeddings and vector search
 
 Learn:
 - embeddings
 - vector similarity
-- batch ingestion of embeddings
+- batch ingestion versus request-time work
 - keyword versus vector tradeoffs
 
 Build:
 - embedding ingestion script
-- vector retrieval
+- pgvector storage
+- vector retrieval mode
 
 ### Phase 10: Evaluation
 
 Learn:
 - eval datasets
 - retrieval metrics
-- answer metrics
-- baselines
+- answer checks
+- baselines before tuning
 
 Build:
-- eval question file
-- retrieval eval
-- full answer eval
+- `eval_questions.json`
+- retrieval eval script
+- full answer eval script
+- first baseline report
 
 ### Phase 11: Traces and observability
 
 Learn:
 - request IDs
-- traces
+- structured logging
+- traces versus metrics
 - debugging retrieval versus generation
 
 Build:
-- trace storage
-- trace inspection
+- request IDs
+- trace records
+- simple inspection flow for failed requests
 
 ### Phase 12: Demo and product behavior
 
 Learn:
 - uncertainty UX
 - citation presentation
-- explainability
-- how to make a backend project shareable
+- failure handling
+- how to make a backend project demoable and reusable
 
 Build:
 - small demo UI
 - README polish
-- reuse guide for other document sets
+- architecture notes
+- reuse notes for other document sets
 
 ## Recommended order if learning is the priority
 
-Use this order:
+Use the numbered order exactly:
 1. Phase 1
 2. Phase 2
 3. Phase 3
@@ -179,11 +191,11 @@ Use this order:
 11. Phase 11
 12. Phase 12
 
-## Phase groupings used by the tutorial pages
+## Working method
 
-- Phases 1-2: FastAPI Foundations
-- Phases 3-4: First Usable API
-- Phases 5-7: Retrieval MVP
-- Phases 8-9: Persistence and Vector Search
-- Phases 10-11: Evaluation and Tracing
-- Phase 12: Demo and Product Behavior
+For each phase:
+1. Read the phase page.
+2. Implement only that phase’s scope.
+3. Run the verification steps.
+4. Stop and explain the system back to yourself.
+5. Move on only when the phase is clear and stable.
